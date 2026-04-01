@@ -1,0 +1,16 @@
+[Unit]
+Description=Deploy API
+After=network.target
+
+[Service]
+User=deities
+Group=deities
+WorkingDirectory=/home/deities/deploy-api
+ExecStart=/usr/bin/node index.js
+Restart=always
+EnvironmentFile=/home/deities/deploy-api/.env
+Environment=NODE_ENV=production
+Environment=PORT=8888
+
+[Install]
+WantedBy=multi-user.target
